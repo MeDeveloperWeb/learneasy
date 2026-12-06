@@ -295,6 +295,12 @@ const SYLLABUS_DATA = [
 async function main() {
   console.log('Seeding database with hardcoded syllabus data...');
 
+  const semester = await prisma.semester.upsert({
+    where: { number: 1 },
+    update: {},
+    create: { number: 1, title: 'Semester I' },
+  });
+
   for (const courseData of SYLLABUS_DATA) {
     console.log(`Creating Paper: ${courseData.title}`);
 
@@ -303,6 +309,7 @@ async function main() {
         title: courseData.title,
         code: courseData.code,
         credit: courseData.credit,
+        semesterId: semester.id,
       },
     });
 

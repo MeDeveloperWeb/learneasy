@@ -8,14 +8,26 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model Semester {
+  id        String   @id @default(uuid())
+  number    Int      @unique // e.g. 1, 2
+  title     String // e.g. "Semester II"
+  papers    Paper[]
+  createdAt DateTime @default(now())
+}
+
 model Paper {
-  id        String    @id @default(uuid())
-  title     String
-  code      String?
-  credit    String?
-  examDate  DateTime?
-  units     Unit[]
-  createdAt DateTime  @default(now())
+  id         String    @id @default(uuid())
+  title      String
+  code       String?
+  credit     String?
+  examDate   DateTime?
+  semesterId String
+  semester   Semester  @relation(fields: [semesterId], references: [id])
+  units      Unit[]
+  createdAt  DateTime  @default(now())
+
+  @@index([semesterId])
 }
 
 model Unit {
