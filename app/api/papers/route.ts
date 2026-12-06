@@ -21,14 +21,27 @@ export async function POST(request: Request) {
 
     try {
         const body = await request.json();
-        const { title } = body;
+        const { title, semesterId } = body;
 
         if (!title) {
             return NextResponse.json({ error: 'Title is required' }, { status: 400 });
         }
 
+        if (typeof semesterId !== 'string' || !semesterId) {
+            return NextResponse.json({ error: 'Semester is required' }, { status: 400 });
+        }
+
+        const semester = await prisma.semester.findUnique({
+            where: { id: semesterId },
+            select: { id: true },
+        });
+
+        if (!semester) {
+            return NextResponse.json({ error: 'Semester does not exist' }, { status: 400 });
+        }
+
         const paper = await prisma.paper.create({
-            data: { title },
+            data: { title, semesterId: semester.id },
         });
 
         bustPapers();

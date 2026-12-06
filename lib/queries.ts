@@ -22,6 +22,20 @@ export const getPapers = unstable_cache(
   { tags: [tags.papers()], revalidate: REVALIDATE }
 );
 
+/**
+ * Home: semester switcher options, latest (highest number) first. Semesters are
+ * filled by script, not the app, so they ride the papers tag + weekly fallback.
+ */
+export const getSemesters = unstable_cache(
+  async () =>
+    prisma.semester.findMany({
+      orderBy: { number: 'desc' },
+      select: { id: true, number: true, title: true },
+    }),
+  ['semesters'],
+  { tags: [tags.papers()], revalidate: REVALIDATE }
+);
+
 /** Paper page: units -> topics -> resource counts. */
 export const getPaper = (id: string) =>
   unstable_cache(

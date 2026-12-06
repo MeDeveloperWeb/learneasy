@@ -3,16 +3,24 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { paperPath } from '@/lib/seo';
+import { AddPaperForm } from './AddPaperForm';
 
-// Client-side sort keeps the home page static (no `?sort` searchParam → fully
-// prerendered + prefetched → instant navigation, no loading flash). Cards still
-// render in the server HTML for SEO; this just hydrates and reorders in place.
+// Client-side sort + semester filter keep the home page static (no `?sort` /
+// `?semester` searchParam → fully prerendered + prefetched → instant
+// navigation, no loading flash). This just hydrates and filters/reorders.
 
 type PaperCard = {
   id: string;
   title: string;
   examDate: Date | string | null;
+  semesterId: string;
   _count: { units: number };
+};
+
+type SemesterOption = {
+  id: string;
+  number: number;
+  title: string;
 };
 
 const examDateFormatter = new Intl.DateTimeFormat('en-GB', {
@@ -38,38 +46,71 @@ function sortPapers(papers: PaperCard[], dir: 'asc' | 'desc') {
   });
 }
 
-export function PaperGrid({ papers }: { papers: PaperCard[] }) {
+export function PaperGrid({
+  papers,
+  semesters,
+}: {
+  papers: PaperCard[];
+  /** Latest (highest number) first — that one is the default view. */
+  semesters: SemesterOption[];
+}) {
   const [direction, setDirection] = useState<'asc' | 'desc'>('asc');
-  const sorted = sortPapers(papers, direction);
+  const [semesterId, setSemesterId] = useState(semesters[0]?.id ?? null);
+  const visible = papers.filter((paper) => paper.semesterId === semesterId);
+  const sorted = sortPapers(visible, direction);
 
   return (
     <>
-      {/* Sort control */}
-      <div className="flex items-center justify-end gap-3 mb-6">
-        <span className="text-sm text-gray-400">Sort by exam date</span>
-        <div className="inline-flex rounded-lg border border-gray-200 overflow-hidden text-sm font-medium">
-          <button
-            type="button"
-            onClick={() => setDirection('asc')}
-            className={`px-3 py-1.5 transition-colors ${
-              direction === 'asc'
-                ? 'bg-gradient-to-r from-purple-500 to-teal-400 text-white'
-                : 'bg-white text-gray-600 hover:bg-gray-50'
-            }`}
-          >
-            Ascending
-          </button>
-          <button
-            type="button"
-            onClick={() => setDirection('desc')}
-            className={`px-3 py-1.5 transition-colors border-l border-gray-200 ${
-              direction === 'desc'
-                ? 'bg-gradient-to-r from-purple-500 to-teal-400 text-white'
-                : 'bg-white text-gray-600 hover:bg-gray-50'
-            }`}
-          >
-            Descending
-          </button>
+      {semesterId && <AddPaperForm semesterId={semesterId} />}
+
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        {/* Semester switcher */}
+        <div className="inline-flex flex-wrap gap-2 text-sm font-medium" role="tablist" aria-label="Semester">
+          {semesters.map((semester) => (
+            <button
+              key={semester.id}
+              type="button"
+              role="tab"
+              aria-selected={semester.id === semesterId}
+              onClick={() => setSemesterId(semester.id)}
+              className={`px-3 py-1.5 rounded-full border transition-colors ${
+                semester.id === semesterId
+                  ? 'bg-gradient-to-r from-purple-500 to-teal-400 text-white border-transparent'
+                  : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-50'
+              }`}
+            >
+              {semester.title}
+            </button>
+          ))}
+        </div>
+
+        {/* Sort control */}
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-gray-400">Sort by exam date</span>
+          <div className="inline-flex rounded-lg border border-gray-200 overflow-hidden text-sm font-medium">
+            <button
+              type="button"
+              onClick={() => setDirection('asc')}
+              className={`px-3 py-1.5 transition-colors ${
+                direction === 'asc'
+                  ? 'bg-gradient-to-r from-purple-500 to-teal-400 text-white'
+                  : 'bg-white text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              Ascending
+            </button>
+            <button
+              type="button"
+              onClick={() => setDirection('desc')}
+              className={`px-3 py-1.5 transition-colors border-l border-gray-200 ${
+                direction === 'desc'
+                  ? 'bg-gradient-to-r from-purple-500 to-teal-400 text-white'
+                  : 'bg-white text-gray-600 hover:bg-gray-50'
+              }`}
+            >
+              Descending
+            </button>
+          </div>
         </div>
       </div>
 
@@ -121,7 +162,7 @@ export function PaperGrid({ papers }: { papers: PaperCard[] }) {
           </Link>
         ))}
 
-        {papers.length === 0 && (
+        {visible.length === 0 && (
           <div className="col-span-full text-center py-20 text-gray-400 bg-white rounded-2xl
                          border-2 border-dashed border-gray-200 animate-fade-in">
             <div className="text-5xl mb-4">📚</div>

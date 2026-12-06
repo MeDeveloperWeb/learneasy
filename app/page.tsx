@@ -1,8 +1,7 @@
 import { Header } from '@/components/Header';
-import { AddPaperForm } from '@/components/AddPaperForm';
 import { JsonLd } from '@/components/JsonLd';
 import { PaperGrid } from '@/components/PaperGrid';
-import { getPapers } from '@/lib/queries';
+import { getPapers, getSemesters } from '@/lib/queries';
 import { SITE_NAME, SITE_URL, absoluteUrl, paperPath } from '@/lib/seo';
 
 // No searchParams / dynamic APIs => prerendered static, fully prefetched on the
@@ -12,7 +11,7 @@ export const revalidate = 604800; // 1 week
 export const metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
-  const papers = await getPapers();
+  const [papers, semesters] = await Promise.all([getPapers(), getSemesters()]);
 
   // Structured data: the site (with a sitelinks search box) + the paper list.
   const jsonLd = [
@@ -58,9 +57,7 @@ export default async function Home() {
           </p>
         </div>
 
-        <AddPaperForm />
-
-        <PaperGrid papers={papers} />
+        <PaperGrid papers={papers} semesters={semesters} />
       </main>
     </div>
   );

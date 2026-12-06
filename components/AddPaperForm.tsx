@@ -4,7 +4,7 @@ import { useAdmin } from './AdminProvider';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export function AddPaperForm() {
+export function AddPaperForm({ semesterId }: { semesterId: string }) {
     const { isAdmin, adminCode } = useAdmin();
     const [title, setTitle] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
@@ -24,7 +24,7 @@ export function AddPaperForm() {
                     'Content-Type': 'application/json',
                     'x-admin-code': adminCode || '',
                 },
-                body: JSON.stringify({ title }),
+                body: JSON.stringify({ title, semesterId }),
             });
 
             if (res.ok) {
