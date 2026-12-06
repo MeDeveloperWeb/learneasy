@@ -110,6 +110,8 @@ export default async function TopicPage({ params }: { params: Promise<RouteParam
     const canonicalUrl = absoluteUrl(topicPath(id, topic.title));
 
     // Structured data: breadcrumb trail + the topic itself as a learning resource.
+    // Every crumb except the last needs an `item` URL (Google rejects it
+    // otherwise), so the unit — which has no page of its own — is left out.
     const jsonLd = [
         {
             '@context': 'https://schema.org',
@@ -122,8 +124,7 @@ export default async function TopicPage({ params }: { params: Promise<RouteParam
                     name: paper.title,
                     item: absoluteUrl(paperPath(paper.id, paper.title)),
                 },
-                { '@type': 'ListItem', position: 3, name: topic.unit.title },
-                { '@type': 'ListItem', position: 4, name: topic.title, item: canonicalUrl },
+                { '@type': 'ListItem', position: 3, name: topic.title, item: canonicalUrl },
             ],
         },
         {
