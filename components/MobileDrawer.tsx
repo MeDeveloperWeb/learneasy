@@ -3,6 +3,9 @@
 import { SplitScreenContent } from "./SplitScreenContent";
 import { useState, useEffect, useRef } from "react";
 
+// Marker stored in history.state for the entry pushed when the drawer opens.
+const DRAWER_HISTORY_KEY = "__learneasyDrawer";
+
 interface MobileDrawerProps {
   isOpen: boolean;
   onClose: () => void;
@@ -82,13 +85,53 @@ export function MobileDrawer({
     return () => document.removeEventListener('keydown', handleTab);
   }, [isOpen]);
 
-  const handleClose = () => {
+  // Animate out, then tell the parent to clear the content. Guarded so the
+  // popstate fired by our own history.back() can't schedule a second close.
+  const closingRef = useRef(false);
+  const animateClose = () => {
+    if (closingRef.current) return;
+    closingRef.current = true;
     setIsClosing(true);
     setTimeout(() => {
       onClose();
       setIsClosing(false);
+      closingRef.current = false;
     }, 250); // Match animation duration
   };
+
+  // UI-initiated close (X button, Escape, backdrop, swipe): also drop the
+  // history entry pushed on open so the next back press doesn't land on it.
+  const handleClose = () => {
+    if (window.history.state?.[DRAWER_HISTORY_KEY]) {
+      window.history.back();
+    }
+    animateClose();
+  };
+
+  const animateCloseRef = useRef(animateClose);
+  animateCloseRef.current = animateClose;
+
+  // The drawer covers the whole screen, so the phone's back button should
+  // close it rather than navigate the page underneath. Push a marker entry on
+  // open; pressing back pops it and we close instead of leaving the page.
+  useEffect(() => {
+    if (!isOpen) return;
+
+    // Skip if the marker is already current (Strict Mode re-mount, or the
+    // user went forward onto an old marker entry).
+    if (!window.history.state?.[DRAWER_HISTORY_KEY]) {
+      window.history.pushState({ [DRAWER_HISTORY_KEY]: true }, "");
+    }
+
+    const handlePopState = () => {
+      if (!window.history.state?.[DRAWER_HISTORY_KEY]) {
+        animateCloseRef.current();
+      }
+    };
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [isOpen]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     startX.current = e.touches[0].clientX;
