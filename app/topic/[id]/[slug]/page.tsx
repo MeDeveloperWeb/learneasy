@@ -184,7 +184,7 @@ export default async function TopicPage({ params }: { params: Promise<RouteParam
 
                     {/* Search buttons - show on top on mobile, on the right on desktop */}
                     <div className="mb-4 lg:hidden">
-                        <TopicSearchButtons topicTitle={topic.title} />
+                        <TopicSearchButtons topicId={topic.id} topicTitle={topic.title} />
                     </div>
 
                     <div className="flex items-start justify-between gap-4 mb-2">
@@ -192,7 +192,7 @@ export default async function TopicPage({ params }: { params: Promise<RouteParam
                             {topic.title}
                         </h1>
                         <div className="hidden lg:block">
-                            <TopicSearchButtons topicTitle={topic.title} />
+                            <TopicSearchButtons topicId={topic.id} topicTitle={topic.title} />
                         </div>
                     </div>
                     <p className="text-gray-500 flex items-center gap-2">

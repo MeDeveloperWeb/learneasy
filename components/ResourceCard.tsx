@@ -15,8 +15,9 @@ import { stripMarker, MARKDOWN_CLASS } from '@/lib/gemini';
 interface ResourceCardProps {
     resource: {
         id: string;
+        topicId: string;
         name: string;
-        contentType: 'LINK' | 'IMAGE' | 'TEXT' | 'PDF';
+        contentType: 'LINK' | 'IMAGE' | 'TEXT' | 'PDF' | 'DRAWING';
         url: string | null;
         description: string | null;
         imageUrl: string | null;
@@ -32,7 +33,7 @@ interface ResourceCardProps {
 
 export function ResourceCard({ resource, index = 0 }: ResourceCardProps) {
     const { isAdmin, adminCode } = useAdmin();
-    const { openInSplitScreen, openTextInSplitScreen, splitScreenEnabled, isDesktop } = useSplitScreen();
+    const { openInSplitScreen, openTextInSplitScreen, openDrawingInSplitScreen, splitScreenEnabled, isDesktop } = useSplitScreen();
     const { userId: currentUserId } = useUser();
     const [isEditing, setIsEditing] = useState(false);
     const [editedName, setEditedName] = useState(resource.name);
@@ -128,6 +129,18 @@ export function ResourceCard({ resource, index = 0 }: ResourceCardProps) {
     };
 
     const handleClick = (e: React.MouseEvent) => {
+        // DRAWING opens the Excalidraw board (enables the panel if needed)
+        if (resource.contentType === 'DRAWING') {
+            e.preventDefault();
+            openDrawingInSplitScreen({
+                mode: 'resource',
+                resourceId: resource.id,
+                topicId: resource.topicId,
+                title: resource.name,
+            });
+            return;
+        }
+
         // Handle TEXT content type
         if (resource.contentType === 'TEXT') {
             e.preventDefault();
@@ -189,7 +202,7 @@ export function ResourceCard({ resource, index = 0 }: ResourceCardProps) {
         (resource.contentType === 'PDF' && resource.fileUrl) ||
         (resource.contentType === 'IMAGE' && resource.fileUrl);
 
-    const isClickable = hasLink || resource.contentType === 'TEXT';
+    const isClickable = hasLink || resource.contentType === 'TEXT' || resource.contentType === 'DRAWING';
 
     const linkHref =
         resource.contentType === 'LINK' ? resource.url :
@@ -368,6 +381,17 @@ export function ResourceCard({ resource, index = 0 }: ResourceCardProps) {
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                                                 d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                                         )}
+                                    </svg>
+                                </div>
+                            )}
+
+                            {/* Drawing indicator */}
+                            {resource.contentType === 'DRAWING' && (
+                                <div className="flex items-center text-xs text-purple-500 font-medium">
+                                    <span>Open drawing</span>
+                                    <svg className="w-3.5 h-3.5 ml-1 group-hover:translate-x-1 transition-transform"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                     </svg>
                                 </div>
                             )}

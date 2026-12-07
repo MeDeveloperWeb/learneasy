@@ -1,6 +1,7 @@
 "use client";
 
 import { SplitScreenContent } from "./SplitScreenContent";
+import { useSplitScreen } from "./SplitScreenProvider";
 import { useState, useEffect, useRef } from "react";
 
 // Marker stored in history.state for the entry pushed when the drawer opens.
@@ -36,11 +37,15 @@ export function MobileDrawer({
   const startX = useRef<number>(0);
   const currentX = useRef<number>(0);
   const isDragging = useRef<boolean>(false);
+  // On the drawing board, horizontal swipes are pen strokes and Escape is an
+  // Excalidraw shortcut, so neither should close the drawer.
+  const { drawing } = useSplitScreen();
+  const gesturesDisabled = drawing !== null;
 
   // Handle escape key to close drawer
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape' && isOpen && !gesturesDisabled) {
         handleClose();
       }
     };
@@ -55,7 +60,7 @@ export function MobileDrawer({
       document.removeEventListener('keydown', handleEscape);
       document.body.style.overflow = 'unset';
     };
-  }, [isOpen]);
+  }, [isOpen, gesturesDisabled]);
 
   // Focus trap
   useEffect(() => {
@@ -134,6 +139,7 @@ export function MobileDrawer({
   }, [isOpen]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
+    if (gesturesDisabled) return;
     startX.current = e.touches[0].clientX;
     isDragging.current = true;
   };

@@ -56,6 +56,7 @@ enum ContentType {
   IMAGE
   TEXT
   PDF
+  DRAWING
 }
 
 model Resource {
@@ -67,6 +68,7 @@ model Resource {
   imageUrl    String?
   fileUrl     String? // Google Drive URL for uploaded files (IMAGE/PDF)
   textContent String?     @db.Text
+  drawingData Json? // Excalidraw scene for DRAWING resources
   topic       Topic       @relation(fields: [topicId], references: [id])
   topicId     String
   userId      String? // User ID who created the resource

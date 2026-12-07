@@ -1,0 +1,653 @@
+{
+  "semester": { "number": 3, "title": "Semester III" },
+  "papers": [
+    {
+      "title": "Data Warehousing and Data Mining",
+      "code": "MSCTCC301",
+      "credit": "4",
+      "examDate": "2026-12-08",
+      "units": {
+        "Unit I": [
+          {
+            "group": "Data Warehousing – Overview and Concepts",
+            "topics": [
+              "Introduction to Data Warehousing",
+              "Data Warehousing Components",
+              "Building a Data Warehouse",
+              "Data Warehouse Architecture",
+              "Data Warehouse Infrastructure",
+              "Metadata in Data Warehousing"
+            ]
+          },
+          {
+            "group": "Data Design and Data Representation",
+            "topics": [
+              "Principles of Dimensional Modelling",
+              "Fact and Dimension Tables",
+              "Star, Snowflake and Fact Constellation Schemas",
+              "Data Extraction (ETL)",
+              "Data Transformation (ETL)",
+              "Data Loading (ETL)",
+              "Data Quality in Data Warehousing"
+            ]
+          },
+          {
+            "group": "OLAP",
+            "topics": [
+              "Online Analytical Processing (OLAP)",
+              "OLAP vs OLTP",
+              "Multidimensional Data Analysis (Data Cube)",
+              "OLAP Operations (Roll-up, Drill-down, Slice, Dice, Pivot)",
+              "OLAP Models (ROLAP, MOLAP, HOLAP)"
+            ]
+          }
+        ],
+        "Unit II": [
+          {
+            "group": "Data Mining Basics",
+            "topics": [
+              "Introduction to Data Mining",
+              "Steps in the Data Mining Process",
+              "Data Mining Functionalities",
+              "Architecture of a Typical Data Mining System",
+              "Classification of Data Mining Systems"
+            ]
+          },
+          {
+            "group": "Knowledge Discovery in Databases",
+            "topics": [
+              "Knowledge Discovery in Databases (KDD)",
+              "KDD Process"
+            ]
+          },
+          {
+            "group": "Data Preprocessing",
+            "topics": [
+              "Data Preprocessing in Data Mining – Need and Overview",
+              "Data Cleaning (Missing Values and Noisy Data)",
+              "Binning Methods (Smoothing by Bin Means, Medians and Boundaries)",
+              "Data Transformation (Min-Max, Z-score, Decimal Scaling Normalization)",
+              "Data Compression in Data Mining",
+              "Dimensionality Reduction",
+              "Principal Component Analysis (PCA)"
+            ]
+          }
+        ],
+        "Unit III": [
+          {
+            "group": "Association Rule Mining",
+            "topics": [
+              "Association Rule Mining – Introduction",
+              "Support and Confidence in Association Rule Mining",
+              "Market Basket Analysis",
+              "Efficient and Scalable Frequent Itemset Mining Methods",
+              "Apriori Algorithm",
+              "FP-Growth Algorithm",
+              "Various Kinds of Association Rules (Multilevel, Multidimensional, Quantitative)"
+            ]
+          },
+          {
+            "group": "Classification",
+            "topics": [
+              "Classification and Prediction in Data Mining – Introduction",
+              "Tree Based Algorithms in Data Mining",
+              "Classification by Decision Tree Induction",
+              "Attribute Selection Measures (Information Gain, Gain Ratio, Gini Index)",
+              "Bayesian Classification (Naive Bayes)",
+              "Rule Based Classification",
+              "Classification by Backpropagation",
+              "Support Vector Machines (SVM)",
+              "Lazy Learners (k-Nearest Neighbour)"
+            ]
+          },
+          {
+            "group": "Prediction",
+            "topics": [
+              "Prediction Techniques in Data Mining",
+              "Regression Models in Data Mining (Linear and Non-linear Regression)"
+            ]
+          }
+        ],
+        "Unit IV": [
+          {
+            "group": "Clustering",
+            "topics": [
+              "Cluster Analysis in Data Mining – Introduction",
+              "Partitioning Clustering Algorithms (k-Means, k-Medoids)",
+              "Hierarchical Clustering Algorithms (Agglomerative and Divisive)",
+              "Density Based Clustering Algorithms (DBSCAN)",
+              "Grid Based Clustering Algorithms (STING, CLIQUE)"
+            ]
+          },
+          {
+            "group": "Web Mining",
+            "topics": [
+              "Web Mining – Introduction",
+              "Web Content Mining",
+              "Web Structure Mining (PageRank, HITS)",
+              "Web Usage Mining"
+            ]
+          },
+          {
+            "group": "Advanced Data Mining",
+            "topics": [
+              "Spatial Data Mining",
+              "Multimedia Data Mining",
+              "Text Mining"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Compiler Design",
+      "code": "MSCTCC302",
+      "credit": "4",
+      "examDate": "2026-12-15",
+      "units": {
+        "Unit I": [
+          {
+            "group": "Lexical Analysis",
+            "topics": [
+              "Introduction to Compilers and Phases of Compilation",
+              "Lexical Analysis – Role of the Lexical Analyser",
+              "Tokens, Patterns and Lexemes",
+              "Review of Regular Languages and Regular Expressions",
+              "Finite Automata (NFA and DFA)",
+              "Regular Expression to NFA to DFA Conversion",
+              "Design of a Lexical Analyser Generator (Lex)"
+            ]
+          },
+          {
+            "group": "Syntax Analysis",
+            "topics": [
+              "Syntax Analysis – Role of the Parser",
+              "Context-Free Grammars",
+              "Derivations, Parse Trees and Ambiguity",
+              "Top-Down Parsing",
+              "Recursive Descent Parsing",
+              "Predictive Parsing",
+              "FIRST and FOLLOW Sets",
+              "LL(1) and LL(k) Parsing",
+              "Bottom-Up Parsing (Shift-Reduce)",
+              "LR Parsing (SLR, CLR, LALR)",
+              "Handling Ambiguous Grammars in Bottom-Up Parsers"
+            ]
+          }
+        ],
+        "Unit II": [
+          {
+            "group": "Syntax Directed Translation",
+            "topics": [
+              "Syntax Directed Translation",
+              "Syntax Directed Definitions (Synthesized and Inherited Attributes)",
+              "Top-Down and Bottom-Up Syntax Directed Translation Approaches",
+              "Data Types and Type Checking in Compiler Design",
+              "Mixed Mode Expressions in Compiler Design",
+              "Subscripted Variables (Array References) in Compiler Design",
+              "Sequencing Statements in Compiler Design",
+              "Subroutines and Functions in Compiler Design",
+              "Parameter Passing (Call by Value, Reference, Name)",
+              "Subroutines with Side Effects in Compiler Design"
+            ]
+          },
+          {
+            "group": "Code Optimization",
+            "topics": [
+              "Code Optimization in Compiler Design – Introduction",
+              "Data Flow Analysis",
+              "Common Subexpression Elimination",
+              "Constant Folding",
+              "Constant Propagation",
+              "Loop Optimization Techniques (Code Motion, Strength Reduction, Induction Variables)"
+            ]
+          }
+        ],
+        "Unit III": [
+          {
+            "group": "Code Generation",
+            "topics": [
+              "Code Generation – Issues in Code Generator Design",
+              "Machine Code Generation",
+              "Machine Independent Optimization Techniques",
+              "Machine Dependent Optimization Techniques (Peephole Optimization)"
+            ]
+          },
+          {
+            "group": "Runtime Environments",
+            "topics": [
+              "Runtime Environments in Compiler Design",
+              "Activation Records in Compiler Design",
+              "Stack Management (Stack Allocation) in Compiler Design",
+              "Heap Memory Management",
+              "Call and Return Mechanisms (Calling Sequences) in Compilers",
+              "Exception Handling in Compiler Design"
+            ]
+          },
+          {
+            "group": "Error Handling",
+            "topics": [
+              "Lexical Error Handling",
+              "Syntax Error Handling",
+              "Error Recovery Strategies (Panic Mode, Phrase Level, Error Productions, Global Correction)",
+              "Error Reporting and Handling in Compilers"
+            ]
+          }
+        ],
+        "Unit IV": [
+          {
+            "group": "Compiler Tools",
+            "topics": [
+              "Introduction to Compiler Construction Tools",
+              "Lexical Analyser Generators (Lex/Flex)",
+              "Syntax Analyser Generators (Yacc/Bison)",
+              "Code Generation Frameworks (LLVM)",
+              "Debugging and Testing Compilers"
+            ]
+          },
+          {
+            "group": "Advanced Topics in Compiler Design",
+            "topics": [
+              "Just-in-Time (JIT) Compilation",
+              "Parallel and Concurrent Programming Support in Compilers",
+              "Compiler Optimization Frameworks",
+              "Domain-Specific Language (DSL) Compilation"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Signal and Image Processing",
+      "code": "MSCTCC303",
+      "credit": "4",
+      "examDate": "2026-12-17",
+      "units": {
+        "Unit I": [
+          {
+            "group": "Fundamentals of Digital Signal Processing",
+            "topics": [
+              "Fundamentals of Digital Signal Processing",
+              "Signals and Signal Objects in Signal Processing",
+              "Periodic Signals",
+              "Spectral Decomposition in Signal Processing",
+              "Spectrums in Signal Processing",
+              "Reading and Writing Waves (Wave Objects) in Signal Processing"
+            ]
+          },
+          {
+            "group": "Noise",
+            "topics": [
+              "Uncorrelated Noise",
+              "Integrated Spectrum in Signal Processing",
+              "Brownian Noise in Signal Processing",
+              "Pink Noise in Signal Processing",
+              "Gaussian Noise"
+            ]
+          },
+          {
+            "group": "Autocorrelation",
+            "topics": [
+              "Correlation in Signal Processing",
+              "Serial Correlation in Signal Processing",
+              "Autocorrelation in Signal Processing",
+              "Autocorrelation of Periodic Signals",
+              "Correlation as a Dot Product"
+            ]
+          },
+          {
+            "group": "Frequency Domain Operations",
+            "topics": [
+              "Representing Images as Signals",
+              "Sampling and Fourier Transforms",
+              "Discrete Fourier Transform (DFT)",
+              "Fast Fourier Transform (FFT)",
+              "Convolution and Frequency Domain Filtering",
+              "Smoothing using Low-pass Filters",
+              "Sharpening using High-pass Filters"
+            ]
+          }
+        ],
+        "Unit II": [
+          {
+            "group": "Image Processing Fundamentals",
+            "topics": [
+              "Image Processing – Definition",
+              "Applications of Image Processing",
+              "Image Processing Pipeline",
+              "Tools and Libraries for Image Processing (OpenCV, scikit-image, PIL)",
+              "Image Types and File Formats"
+            ]
+          },
+          {
+            "group": "Intensity Transformations",
+            "topics": [
+              "Intensity Transformations in Image Processing",
+              "Log Transform in Image Processing",
+              "Power-law (Gamma) Transform",
+              "Contrast Stretching",
+              "Thresholding in Image Processing"
+            ]
+          },
+          {
+            "group": "Histogram Processing",
+            "topics": [
+              "Histogram Processing",
+              "Histogram Equalization",
+              "Histogram Matching"
+            ]
+          },
+          {
+            "group": "Smoothing and Sharpening",
+            "topics": [
+              "Linear Smoothing of Images (Mean and Gaussian Filters)",
+              "Non-linear Smoothing of Images (Median Filter)",
+              "Sharpening of Images"
+            ]
+          },
+          {
+            "group": "Image Derivatives",
+            "topics": [
+              "Image Derivatives and Gradients",
+              "Laplacian Operator in Image Processing",
+              "Effect of Noise on Image Gradient Computation"
+            ]
+          }
+        ],
+        "Unit III": [
+          {
+            "group": "Edge Detection",
+            "topics": [
+              "Edge Detection – Introduction",
+              "Sobel Edge Detector",
+              "Prewitt Edge Detector",
+              "Roberts Edge Detector",
+              "Canny Edge Detector",
+              "LoG (Laplacian of Gaussian) and DoG (Difference of Gaussian) Filters"
+            ]
+          },
+          {
+            "group": "Image Pyramids",
+            "topics": [
+              "Image Pyramids",
+              "Gaussian Pyramid",
+              "Laplacian Pyramid"
+            ]
+          },
+          {
+            "group": "Morphological Image Processing",
+            "topics": [
+              "Morphological Image Processing – Structuring Elements",
+              "Erosion in Image Processing",
+              "Dilation in Image Processing",
+              "Opening and Closing in Image Processing",
+              "Hit-or-Miss Transformation",
+              "Skeletonizing in Image Processing",
+              "Computing the Convex Hull in Image Processing",
+              "Removing Small Objects in Image Processing",
+              "White and Black Top-hats in Image Processing",
+              "Extracting the Boundary in Image Processing",
+              "Grayscale Morphological Operations"
+            ]
+          }
+        ],
+        "Unit IV": [
+          {
+            "group": "Image Features and Descriptors",
+            "topics": [
+              "Image Features and Descriptors",
+              "Image Feature Detectors versus Descriptors",
+              "Image Boundary Processing and Feature Descriptors",
+              "Principal Components (PCA) for Image Features",
+              "Harris Corner Detector",
+              "Blob Detector (LoG, DoG, DoH)",
+              "Histogram of Oriented Gradients (HOG)",
+              "Scale-Invariant Feature Transform (SIFT)",
+              "Haar-like Features"
+            ]
+          },
+          {
+            "group": "Image Segmentation",
+            "topics": [
+              "Image Segmentation – Introduction",
+              "Hough Transform for Detecting Lines and Circles",
+              "Thresholding and Otsu's Segmentation",
+              "Edge-based Segmentation",
+              "Region-based Segmentation",
+              "Region Growing in Image Segmentation",
+              "Region Splitting and Merging in Image Segmentation",
+              "Watershed Algorithm",
+              "Active Contours (Snakes)",
+              "Morphological Snakes in Image Segmentation",
+              "GrabCut Algorithm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Internet of Things",
+      "code": "MSCTEC304A",
+      "credit": "4",
+      "examDate": "2026-12-19",
+      "units": {
+        "Unit I": [
+          {
+            "group": "IoT Building Blocks",
+            "topics": [
+              "Introduction to IoT",
+              "IoT Building Blocks – Hardware",
+              "IoT Building Blocks – Software",
+              "Smart Thing Components and Capabilities in IoT",
+              "Basics of Cisco Packet Tracer for IoT",
+              "IoT, Cloud and Analytics in Packet Tracer"
+            ]
+          },
+          {
+            "group": "Sensing and Wireless Sensor Networks",
+            "topics": [
+              "Sensing Principles in IoT",
+              "Wireless Sensor Network (WSN) – Introduction",
+              "WSN Architecture",
+              "Types of WSN",
+              "Layer-level Functionality of the WSN Protocol Stack"
+            ]
+          }
+        ],
+        "Unit II": [
+          {
+            "group": "IoT Architecture and Gateways",
+            "topics": [
+              "IoT Architecture Domains",
+              "IoT Gateway Architecture",
+              "IoT Gateway Functionalities",
+              "Edge Computing in IoT"
+            ]
+          },
+          {
+            "group": "IoT Cloud and Fog Computing",
+            "topics": [
+              "Components of IoT Cloud Architecture",
+              "IoT Cloud Platforms and their Application Domains",
+              "Layered Architecture of Fog Computing",
+              "Fog Computing vs Edge and Cloud Computing"
+            ]
+          },
+          {
+            "group": "IoT Applications",
+            "topics": [
+              "Main Applications of IoT",
+              "Implementation of IoT Application Domains (Smart Home, Smart City, Healthcare, Agriculture)"
+            ]
+          }
+        ],
+        "Unit III": [
+          {
+            "group": "IoT Security",
+            "topics": [
+              "IoT Security – Introduction",
+              "Security Constraints in IoT Systems",
+              "Security Requirements of IoT Systems",
+              "IoT Attacks",
+              "Security Threats at Each Layer of IoT Architecture",
+              "Designing a Secure IoT System for a Specific Application"
+            ]
+          },
+          {
+            "group": "Social IoT",
+            "topics": [
+              "Social IoT (SIoT) – Introduction",
+              "Nature of Social Relationships among IoT Devices",
+              "Functionality of Social IoT Architecture Components",
+              "Social Aspects of Smart Devices in IoT Applications"
+            ]
+          }
+        ],
+        "Unit IV": [
+          {
+            "group": "Sensors",
+            "topics": [
+              "Sensors in IoT – Introduction and Types",
+              "Light Sensor (LDR)",
+              "Temperature Sensor with Thermistor",
+              "Voltage Sensor in IoT",
+              "ADC and DAC",
+              "Temperature and Humidity Sensor (DHT11)",
+              "Motion Detection Sensors (PIR)",
+              "Wireless Bluetooth Sensors in IoT",
+              "Level Sensors in IoT",
+              "USB Sensors in IoT",
+              "Embedded Sensors in IoT",
+              "Distance Measurement with Ultrasonic Sensor"
+            ]
+          },
+          {
+            "group": "IoT Physical Servers and Cloud Offerings",
+            "topics": [
+              "IoT Physical Servers and Cloud Offerings",
+              "Cloud Storage Models for IoT",
+              "Communication APIs for IoT (REST and WebSocket)",
+              "Web Server for IoT",
+              "Cloud Computing for IoT"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "title": "Software Engineering",
+      "code": "MSCTEC305B",
+      "credit": "2",
+      "examDate": "2026-12-21",
+      "units": {
+        "Unit I": [
+          {
+            "group": "System Engineering",
+            "topics": [
+              "Introduction to System Engineering",
+              "Software Engineering – A Layered Technology",
+              "A Process Framework in Software Engineering",
+              "Systems and their Environment in Software Engineering",
+              "Process Models in Software Engineering",
+              "System Modelling in Software Engineering",
+              "System Engineering Process",
+              "System Procurement in Software Engineering"
+            ]
+          }
+        ],
+        "Unit II": [
+          {
+            "group": "Software Processes",
+            "topics": [
+              "Software Processes – Introduction",
+              "Software Process Models (Waterfall, Incremental, Spiral)",
+              "Process Iteration in Software Engineering",
+              "Software Specification",
+              "Software Design and Implementation",
+              "Building the Analysis Model in Software Engineering"
+            ]
+          },
+          {
+            "group": "Software Requirements",
+            "topics": [
+              "Software Requirements – Introduction",
+              "Functional and Non-Functional Requirements",
+              "User Requirements in Software Engineering",
+              "System Requirements in Software Engineering",
+              "Software Requirements Document (SRS)",
+              "Requirements Engineering Processes"
+            ]
+          }
+        ],
+        "Unit III": [
+          {
+            "group": "Requirements Engineering",
+            "topics": [
+              "Feasibility Studies in Software Engineering",
+              "Requirements Elicitation and Analysis",
+              "Requirements Validation",
+              "Requirements Management"
+            ]
+          },
+          {
+            "group": "Project Management",
+            "topics": [
+              "Software Project Management",
+              "Software Project Planning",
+              "Software Project Scheduling"
+            ]
+          },
+          {
+            "group": "Software Design",
+            "topics": [
+              "Design within the Context of Software Engineering",
+              "Design Concepts in Software Engineering",
+              "Design Models in Software Engineering",
+              "Pattern-based Software Design"
+            ]
+          }
+        ],
+        "Unit IV": [
+          {
+            "group": "Software Architecture and Design",
+            "topics": [
+              "Software Architecture",
+              "Data Design in Software Engineering",
+              "Software Architectural Styles and Patterns",
+              "Architectural Design in Software Engineering",
+              "Mapping Data Flow into Software Architecture",
+              "User Interface Analysis and Design"
+            ]
+          },
+          {
+            "group": "Verification and Validation",
+            "topics": [
+              "Verification and Validation in Software Engineering",
+              "Software Verification and Validation Planning",
+              "Software Inspections",
+              "Automated Static Analysis",
+              "Cleanroom Software Development"
+            ]
+          },
+          {
+            "group": "Software Testing",
+            "topics": [
+              "Software Testing – Introduction",
+              "Software Defect Testing",
+              "Integration Testing",
+              "Object-Oriented Testing",
+              "Software Testing Workbenches"
+            ]
+          },
+          {
+            "group": "Cost, Availability and Reliability",
+            "topics": [
+              "Software Cost Estimation (COCOMO)",
+              "Software Availability and Reliability"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -12,6 +12,11 @@ interface NavigationHistoryEntry {
     isReaderMode?: boolean;
 }
 
+/** What the drawing pane shows: the student's personal board for a topic, or a published drawing. */
+export type DrawingTarget =
+    | { mode: 'board'; topicId: string; title: string }
+    | { mode: 'resource'; resourceId: string; topicId: string; title: string };
+
 interface SplitScreenContextType {
     splitScreenEnabled: boolean;
     setSplitScreenEnabled: (enabled: boolean) => void;
@@ -26,6 +31,8 @@ interface SplitScreenContextType {
     geminiActive: boolean;
     geminiInitialPrompt: string | null;
     openGeminiInSplitScreen: (initialPrompt?: string) => void;
+    drawing: DrawingTarget | null;
+    openDrawingInSplitScreen: (target: DrawingTarget) => void;
     switchToReaderMode: () => void;
     closeSplitScreen: () => void;
     isDesktop: boolean;
@@ -70,6 +77,7 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
     const [contentType, setContentType] = useState<'iframe' | 'pdf' | 'image' | 'text' | null>(null);
     const [geminiActive, setGeminiActive] = useState(false);
     const [geminiInitialPrompt, setGeminiInitialPrompt] = useState<string | null>(null);
+    const [drawing, setDrawing] = useState<DrawingTarget | null>(null);
     // Always start with false to prevent hydration mismatch
     const [isDesktop, setIsDesktop] = useState(false);
 
@@ -113,6 +121,7 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
             setContentType(null);
             setGeminiActive(false);
             setGeminiInitialPrompt(null);
+            setDrawing(null);
             setNavigationHistory([]);
             setCurrentHistoryIndex(-1);
         }
@@ -131,6 +140,24 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
         setContentType(null);
         setGeminiInitialPrompt(initialPrompt ?? null);
         setGeminiActive(true);
+        setDrawing(null);
+    };
+
+    // Open the Excalidraw pane. Like Gemini, it enables split screen and takes
+    // over the side panel. Not added to back/forward history; the board
+    // autosaves, so replacing it with other content never loses work.
+    const openDrawingInSplitScreen = (target: DrawingTarget) => {
+        setSplitScreenEnabledState(true);
+        localStorage.setItem(SPLIT_KEY, JSON.stringify(true));
+        setIframeUrl(null);
+        setOriginalUrl(null);
+        setReaderUrl(null);
+        setTextContent(null);
+        setTextTitle(null);
+        setContentType(null);
+        setGeminiActive(false);
+        setGeminiInitialPrompt(null);
+        setDrawing(target);
     };
 
 
@@ -146,6 +173,7 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
 
     // Helper function to load a history entry
     const loadHistoryEntry = (entry: NavigationHistoryEntry) => {
+        setDrawing(null);
         if (entry.type === 'text' && entry.textContent && entry.textTitle) {
             setTextContent(entry.textContent);
             setTextTitle(entry.textTitle);
@@ -200,6 +228,7 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
             setTextTitle(null);
             setGeminiActive(false);
             setGeminiInitialPrompt(null);
+            setDrawing(null);
 
             // Special handling for internal search page - ensure it loads in iframe and convert URL for "View original"
             let displayOriginalUrl = actualUrl;
@@ -319,6 +348,7 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
         setReaderUrl(null);
         setGeminiActive(false);
         setGeminiInitialPrompt(null);
+        setDrawing(null);
         setTextContent(content);
         setTextTitle(title);
         setContentType('text');
@@ -334,6 +364,7 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
         setContentType(null);
         setGeminiActive(false);
         setGeminiInitialPrompt(null);
+        setDrawing(null);
         setNavigationHistory([]);
         setCurrentHistoryIndex(-1);
     };
@@ -375,6 +406,8 @@ export function SplitScreenProvider({ children }: { children: ReactNode }) {
             geminiActive,
             geminiInitialPrompt,
             openGeminiInSplitScreen,
+            drawing,
+            openDrawingInSplitScreen,
             switchToReaderMode,
             closeSplitScreen,
             isDesktop,
