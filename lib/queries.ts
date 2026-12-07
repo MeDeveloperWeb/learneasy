@@ -82,6 +82,8 @@ export const getTopicResources = (topicId: string) =>
         where: { topicId },
         orderBy: [{ likesCount: 'desc' }, { createdAt: 'desc' }],
         include: { likes: { select: { userId: true } } },
+        // Drawing scene JSON is loaded on demand via /api/resources/[id].
+        omit: { drawingData: true },
       }),
     ['resources', topicId],
     { tags: [tags.resources(topicId)], revalidate: REVALIDATE }

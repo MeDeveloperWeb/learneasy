@@ -16,12 +16,13 @@ export function SplitScreenLayout({ children }: { children: React.ReactNode }) {
     textTitle,
     contentType,
     geminiActive,
+    drawing,
     switchToReaderMode,
     closeSplitScreen,
     isDesktop
   } = useSplitScreen();
 
-  const hasContent = iframeUrl || readerUrl || textContent || geminiActive;
+  const hasContent = iframeUrl || readerUrl || textContent || geminiActive || drawing;
   const showSplitScreen = splitScreenEnabled && hasContent;
   const desktopSplitActive = isDesktop && showSplitScreen;
 

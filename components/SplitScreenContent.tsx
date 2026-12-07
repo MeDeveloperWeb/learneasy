@@ -3,6 +3,7 @@
 import { ReaderView } from "./ReaderView";
 import { RichTextViewer } from "./RichTextViewer";
 import { GeminiChat } from "./GeminiChat";
+import { DrawingBoard } from "./DrawingBoard";
 import { useState, useEffect, useRef } from "react";
 import { useSplitScreen } from "./SplitScreenProvider";
 import { getPromptTemplate, fillTemplate } from "@/lib/gemini";
@@ -32,7 +33,7 @@ export function SplitScreenContent({
   switchToReaderMode,
   isMobile = false,
 }: SplitScreenContentProps) {
-  const { canGoBack, canGoForward, goBack, goForward, currentTopicId, currentTopicName, currentPaperName, currentTopicResources, setPendingResourceUrl, openGeminiInSplitScreen } = useSplitScreen();
+  const { canGoBack, canGoForward, goBack, goForward, currentTopicId, currentTopicName, currentPaperName, currentTopicResources, setPendingResourceUrl, openGeminiInSplitScreen, drawing } = useSplitScreen();
   const [iframeError, setIframeError] = useState(false);
   const [showReaderButton, setShowReaderButton] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -116,6 +117,13 @@ export function SplitScreenContent({
     });
     openGeminiInSplitScreen(prompt || undefined);
   };
+
+  // Render Excalidraw board. Keyed by target so switching drawings remounts
+  // (and flushes the previous board's autosave on unmount).
+  if (drawing) {
+    const key = drawing.mode === 'board' ? `board:${drawing.topicId}` : `resource:${drawing.resourceId}`;
+    return <DrawingBoard key={key} target={drawing} onClose={onClose} isMobile={isMobile} />;
+  }
 
   // Render Gemini chat (has no URL/text content of its own)
   if (geminiActive) {

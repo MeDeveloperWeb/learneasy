@@ -5,11 +5,12 @@ import { useSplitScreen } from '@/components/SplitScreenProvider';
 import { getPromptTemplate, fillTemplate } from '@/lib/gemini';
 
 interface TopicSearchButtonsProps {
+    topicId: string;
     topicTitle: string;
 }
 
-export function TopicSearchButtons({ topicTitle }: TopicSearchButtonsProps) {
-    const { openInSplitScreen, openGeminiInSplitScreen, currentPaperName, splitScreenEnabled } = useSplitScreen();
+export function TopicSearchButtons({ topicId, topicTitle }: TopicSearchButtonsProps) {
+    const { openInSplitScreen, openGeminiInSplitScreen, openDrawingInSplitScreen, currentPaperName, splitScreenEnabled } = useSplitScreen();
     const [mounted, setMounted] = useState(false);
     // Unique gradient id per instance. This component renders twice on the topic
     // page (mobile + desktop wrappers); a shared id resolves to the first match,
@@ -34,6 +35,10 @@ export function TopicSearchButtons({ topicTitle }: TopicSearchButtonsProps) {
     const handleAskGemini = () => {
         const prompt = fillTemplate(getPromptTemplate(), { topic: topicTitle, paper: currentPaperName });
         openGeminiInSplitScreen(prompt);
+    };
+
+    const handleDraw = () => {
+        openDrawingInSplitScreen({ mode: 'board', topicId, title: topicTitle });
     };
 
     return (
@@ -97,6 +102,21 @@ export function TopicSearchButtons({ topicTitle }: TopicSearchButtonsProps) {
                     <path d="M12 0c0 6.627-5.373 12-12 12 6.627 0 12 5.373 12 12 0-6.627 5.373-12 12-12-6.627 0-12-5.373-12-12z" />
                 </svg>
                 <span className="hidden md:inline">Ask Gemini</span>
+            </button>
+
+            {/* Draw - opens the student's personal Excalidraw board for this topic */}
+            <button
+                onClick={handleDraw}
+                className="flex items-center justify-center gap-2 px-3 py-2 bg-transparent border-2 border-gray-200
+                         rounded-lg hover:border-purple-400 hover:bg-purple-50 transition-all
+                         text-gray-700 hover:text-purple-700 font-medium text-sm shadow-sm hover:shadow-md active:scale-95"
+                title="Sketch notes for this topic"
+                aria-label="Draw"
+            >
+                <svg className="w-4 h-4 flex-shrink-0 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                        d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
             </button>
         </div>
     );
